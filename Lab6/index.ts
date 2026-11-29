@@ -1,5 +1,6 @@
 import type { Express, Request, Response } from "express";
 import mongoose from "mongoose";
+import TodoRoutes from "./Todos/routes";
 
 export default function Lab6(app: Express) {
   app.get("/lab6/connection", (_req: Request, res: Response) => {
@@ -11,4 +12,5 @@ export default function Lab6(app: Express) {
         : "DATABASE_CONNECTION_STRING is not set (using the localhost fallback).",
     });
   });
+    TodoRoutes(app);
 }

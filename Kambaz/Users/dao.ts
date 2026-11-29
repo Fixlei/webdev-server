@@ -15,6 +15,13 @@ export default function UsersDao() {
     const newUser = { ...user, _id: uuidv4() };
     return model.create(newUser);
   };
+  const findUsersByRole = (role) => model.find({ role });
+  const findUsersByPartialName = (partialName) => {
+    const regex = new RegExp(partialName, "i");
+    return model.find({
+      $or: [{ firstName: { $regex: regex } }, { lastName: { $regex: regex } }],
+    });
+  };
   return {
     createUser,
     findAllUsers,
@@ -23,5 +30,7 @@ export default function UsersDao() {
     findUserByCredentials,
     updateUser,
     deleteUser,
+    findUsersByRole,
+    findUsersByPartialName,
   };
 }
