@@ -47,7 +47,7 @@ export default function UserRoutes(app, db) {
   };
 
   const updateUser = async (req, res) => {
-    const userId = req.params.userId;
+    const {userId} = req.params;
     const userUpdates = req.body;
     await dao.updateUser(userId, userUpdates);
     const updatedUser = await dao.findUserById(userId);
@@ -56,6 +56,11 @@ export default function UserRoutes(app, db) {
       req.session["currentUser"] = updatedUser;
     }
     res.json(updatedUser);
+  };
+
+  const createUser = async (req, res)=>{
+    const user = await dao.createUser(req.body);
+    res.json(user);
   };
 
   const signout = async (req, res) => {
@@ -85,4 +90,5 @@ export default function UserRoutes(app, db) {
   app.get("/api/users/:userId", findUserById);
   app.put("/api/users/:userId", updateUser);
   app.delete("/api/users/:userId", deleteUser);
+  app.post("/api/users", createUser);
 }
