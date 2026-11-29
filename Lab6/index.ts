@@ -7,10 +7,11 @@ export default function Lab6(app: Express) {
     res.json({
       mongo: mongoose.connection.readyState === 1,
       database: mongoose.connection.name || "not connected",
+      host: mongoose.connection.host || "not connected",
       note: process.env.DATABASE_CONNECTION_STRING
         ? "DATABASE_CONNECTION_STRING is set."
         : "DATABASE_CONNECTION_STRING is not set (using the localhost fallback).",
     });
   });
-    TodoRoutes(app);
+  TodoRoutes(app);
 }
