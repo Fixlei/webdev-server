@@ -39,7 +39,7 @@ if (process.env.SERVER_ENV !== "development") {
 app.use(session(sessionOptions));
 app.use(express.json());
 UserRoutes(app, db);
-ModuleRoutes(app, db);
+ModuleRoutes(app);
 CourseRoutes(app, db);
 AssignmentRoutes(app, db);
 EnrollmentRoutes(app, db);
