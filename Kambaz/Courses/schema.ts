@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import moduleSchema from "../Modules/schema";
 
 const courseSchema = new mongoose.Schema(
   {
@@ -8,11 +7,12 @@ const courseSchema = new mongoose.Schema(
     number: String,
     credits: Number,
     description: String,
-    module: [moduleSchema],
+    image: String,
+    startDate: Date,
+    endDate: Date,
+    department: String,
+    term: String,
   },
-  {
-    collection: "courses",
-  },
+  { collection: "courses" },
 );
-
 export default courseSchema;
