@@ -8,6 +8,13 @@ export default function EnrollmentsDao() {
       .filter((course) => course);
   }
 
+  async function findUsersForCourse(courseId) {
+    const enrollments = await model.find({ course: courseId }).populate("user");
+    return enrollments
+      .map((enrollment) => enrollment.user)
+      .filter((user) => user);
+  }
+
   function findEnrollmentsForUser(userId) {
     return model.find({ user: userId });
   }
@@ -32,6 +39,7 @@ export default function EnrollmentsDao() {
 
   return {
     findCoursesForUser,
+    findUsersForCourse,
     findEnrollmentsForUser,
     enrollUserInCourse,
     unenrollUserFromCourse,
