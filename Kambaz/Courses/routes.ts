@@ -24,13 +24,11 @@ export default function CourseRoutes(app) {
   };
 
   const createCourse = async (req, res) => {
-    const currentUser = req.session["currentUser"];
-    if (!currentUser) {
-      res.sendStatus(401);
-      return;
-    }
     const newCourse = await dao.createCourse(req.body);
-    await enrollmentsDao.enrollUserInCourse(currentUser._id, newCourse._id);
+    const currentUser = req.session["currentUser"];
+    if (currentUser) {
+      await enrollmentsDao.enrollUserInCourse(currentUser._id, newCourse._id);
+    }
     res.json(newCourse);
   };
 
@@ -53,10 +51,10 @@ export default function CourseRoutes(app) {
   };
 
   const findUsersForCourse = async (req, res) => {
-  const { cid } = req.params;
-  const users = await enrollmentsDao.findUsersForCourse(cid);
-  res.json(users);
-};
+    const { cid } = req.params;
+    const users = await enrollmentsDao.findUsersForCourse(cid);
+    res.json(users);
+  };
 
   app.get("/api/courses", findAllCourses);
   app.get("/api/users/:userId/courses", findCoursesForEnrolledUser);
